@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep, trustworthy navy — the institutional anchor color. */
+  --color-ink: #0d2438;
+  --color-ink-light: #163a56;
+
+  /* Calm, clean neutrals instead of a warm "paper" cream — reads as a
+     modern, professional safety platform rather than a vintage document. */
+  --color-paper: #f5f8fa;
+  --color-paper-alt: #eaf1f4;
+
+  /* Teal accent, drawn from the university seal's own blues — used
+     everywhere the old build used "gold". Conveys calm and confidentiality
+     rather than ceremony. */
+  --color-gold: #0f8f86;
+  --color-gold-deep: #0b6b64;
+  --color-gold-light: #7fd9d1;
+
+  --color-line: #d7e2e8;
+  --color-text: #1e2c38;
+  --color-text-soft: #55707d;
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Every content card in the app is built from this exact utility
+   combination — giving it one shared, subtle elevation here means every
+   card in every page gets richer depth without touching each page file. */
+.rounded-sm.border-line.bg-paper {
+  box-shadow: 0 1px 2px rgba(13, 36, 56, 0.05), 0 1px 1px rgba(13, 36, 56, 0.03);
+}
+
+a.rounded-sm.border-line.bg-paper,
+button.rounded-sm.border-line.bg-paper {
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+a.rounded-sm.border-line.bg-paper:hover,
+button.rounded-sm.border-line.bg-paper:hover {
+  box-shadow: 0 8px 20px rgba(13, 36, 56, 0.1), 0 2px 6px rgba(13, 36, 56, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Primary buttons get a touch of lift so calls to action feel tactile
+   rather than flat. */
+button.bg-ink.text-paper,
+a.bg-ink.text-paper {
+  box-shadow: 0 1px 2px rgba(13, 36, 56, 0.16);
+  transition: box-shadow 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+}
+button.bg-ink.text-paper:hover,
+a.bg-ink.text-paper:hover {
+  box-shadow: 0 8px 18px rgba(13, 36, 56, 0.24);
+  transform: translateY(-1px);
+}
+button.bg-ink.text-paper:active,
+a.bg-ink.text-paper:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(13, 36, 56, 0.16);
+}
+
+/* Scrollable tables shouldn't feel like they cut off abruptly on mobile —
+   a soft edge fade hints there's more to scroll. */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .overflow-x-auto {
+    -webkit-mask-image: linear-gradient(to right, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, black 92%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Gentle, decorative motion used sparingly on the landing page — doodle
+   dots, floating cards, a slow-turning accent ring. Respects the
+   prefers-reduced-motion override above. */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float-slower {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-6px) translateX(4px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+@keyframes drift-wash {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-3%, 3%) scale(1.06); }
+}
+
+.animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
+.animate-float-slower { animation: float-slower 7s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 22s linear infinite; }
+.animate-pulse-soft { animation: pulse-soft 3.4s ease-in-out infinite; }
+.animate-drift-wash { animation: drift-wash 14s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------------
+   Phones only (narrower than 640px). Nothing here applies to tablets or
+   the desktop layout.
+   --------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  /* Cards: slightly less padding, so text gets more of the narrow screen. */
+  main .rounded-sm.border.border-line.p-8 {
+    padding: 1.25rem;
+  }
+  main .rounded-sm.border.border-line.p-6 {
+    padding: 1.125rem;
+  }
+  main .rounded-sm.border.border-line.p-5 {
+    padding: 1rem;
+  }
+
+  /* Two-per-row tiles: a lone last tile fills the row instead of leaving a gap. */
+  main .grid.grid-cols-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  main .grid.grid-cols-2.gap-4 {
+    gap: 0.75rem;
+  }
+  main .grid.grid-cols-2 > .rounded-sm.border-line .font-serif.text-3xl {
+    font-size: 1.7rem;
+    line-height: 2.1rem;
+  }
+
+  /* Filter chips: one row you can swipe, instead of several wrapped rows. */
+  main .flex.flex-wrap:has(> button.rounded-full) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 2px;
+  }
+  main .flex.flex-wrap:has(> button.rounded-full)::-webkit-scrollbar {
+    display: none;
+  }
+  main .flex.flex-wrap:has(> button.rounded-full) > * {
+    flex-shrink: 0;
+  }
+
+  /* Small all-caps badges ("PANEL LEAD", "CHAIR") never break in two. */
+  main span.uppercase.rounded-full,
+  main span.uppercase.rounded-sm {
+    white-space: nowrap;
+  }
+
+  /* Form fields at 16px: easier to read and tap, and iPhones don't zoom in on focus. */
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main select,
+  main textarea {
+    font-size: 16px;
+  }
+}

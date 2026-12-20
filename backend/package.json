@@ -1,0 +1,43 @@
+{
+  "name": "hrs-uok-backend",
+  "version": "1.0.0",
+  "description": "HRS-UOK Harassment Reporting System — Node.js/Express/MongoDB backend (service-oriented, HEC Anti-Harassment Policy 2021 compliant)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/unit.test.js test/api.test.js",
+    "test:unit": "node --test test/unit.test.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/seed/seed.js",
+    "seed:fresh": "node src/seed/seed.js --fresh",
+    "create-admin": "node src/scripts/createAdmin.js",
+    "reset-admin": "node src/scripts/resetAdmin.js",
+    "create-senior": "node src/scripts/createSeniorAccounts.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.10.0",
+    "multer": "^2.4.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.8",
+    "pdfkit": "^0.17.2",
+    "winston": "^3.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

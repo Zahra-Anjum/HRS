@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "HRS UOK",
+    "slug": "hrs-uok-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "hrsuok",
+    "backgroundColor": "#f5f8fa",
+    "ios": {
+      "bundleIdentifier": "pk.edu.uok.hrs",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "HRS UOK uses the camera so you can photograph or record evidence to attach to a report.",
+        "NSMicrophoneUsageDescription": "HRS UOK uses the microphone when you record a video to attach as evidence.",
+        "NSPhotoLibraryUsageDescription": "HRS UOK lets you choose photos and videos to attach as evidence to a report.",
+        "NSLocalNetworkUsageDescription": "HRS UOK connects to the reporting server on your local network.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "pk.edu.uok.hrs",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0d2438"
+      },
+      "permissions": ["CAMERA", "RECORD_AUDIO"],
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#f5f8fa"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": { "usesCleartextTraffic": true }
+        }
+      ]
+    ],
+    "extra": {
+      "webAppUrl": ""
+    }
+  }
+}
