@@ -34,12 +34,56 @@ function getTransporter() {
 }
 
 /**
- * Sends an email if SMTP is configured; otherwise logs it to the console
- * exactly like the old "[DEV OTP]" lines did, so nothing in local dev
- * breaks for anyone who hasn't set up real SMTP credentials.
+ * Sends one email through the Brevo HTTPS API. Used when BREVO_API_KEY is set,
+ * because hosts such as Railway Hobby/Trial block outbound SMTP ports.
+ */
+async function sendViaBrevo({ to, subject, text, html }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.brevo.apiKey, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { email: env.brevo.senderEmail, name: env.brevo.senderName },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+        htmlContent: html || undefined,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      throw new Error(`Brevo API ${res.status}: ${detail.slice(0, 200)}`);
+    }
+    return { delivered: true, mode: "brevo" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Sends an email if a provider is configured (Brevo API first, then SMTP);
+ * otherwise logs it to the console exactly like the old "[DEV OTP]" lines did,
+ * so nothing in local dev breaks for anyone who hasn't set up credentials.
  * @param {{to: string, subject: string, text: string, html?: string}} message
  */
 async function sendMail({ to, subject, text, html }) {
+  if (env.brevo.apiKey && env.brevo.senderEmail) {
+    try {
+      return await sendViaBrevo({ to, subject, text, html });
+    } catch (err) {
+      if (env.isProd) {
+        logger.error(`Email send failed (Brevo): to ${maskAddress(to)} — "${subject}": ${err.message}`);
+        return { delivered: false, mode: "none", error: err.message };
+      }
+      logger.error(`Brevo send failed, falling back to console: ${err.message}`);
+      logger.info(`[DEV EMAIL — send failed] To: ${to} | Subject: ${subject}\n${text}`);
+      return { delivered: false, mode: "console", error: err.message };
+    }
+  }
+
   const mailer = getTransporter();
 
   if (!mailer) {

@@ -103,6 +103,15 @@ const env = {
     from: process.env.SMTP_FROM || "HRS-UOK <no-reply@uok.edu.pk>",
   },
 
+  // Email over HTTPS (recommended on Railway Hobby/Trial, which block SMTP
+  // ports 25/465/587). When BREVO_API_KEY is set, mail is sent through the
+  // Brevo API instead of SMTP. Sender must be verified in Brevo.
+  brevo: {
+    apiKey: process.env.BREVO_API_KEY || "",
+    senderEmail: process.env.BREVO_SENDER_EMAIL || "",
+    senderName: process.env.BREVO_SENDER_NAME || "HRS-UOK",
+  },
+
   rateLimit: {
     windowMin: Number(process.env.RATE_LIMIT_WINDOW_MIN) || 15,
     max: Number(process.env.RATE_LIMIT_MAX) || 300,
